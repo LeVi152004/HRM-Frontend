@@ -1,0 +1,3335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRM - Hola Group</title>
+  <link rel="icon" type="image/png" href="src/assets/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    /* =====================================================
+       RESET & GLOBAL STYLES
+    ===================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Roboto, "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      background-color: #f5f6fa;
+      color: #2c3e50;
+    }
+
+    /* =====================================================
+       CSS VARIABLES (THEME)
+    ===================================================== */
+    :root {
+      --theme-bg-primary: #f5f6fa;
+      --theme-bg-secondary: #ffffff;
+      --theme-bg-tertiary: #f8f9fa;
+      --theme-text-primary: #2c3e50;
+      --theme-text-secondary: #636e72;
+      --theme-text-tertiary: #b2bec3;
+      --theme-border-color: #e9ecef;
+      --theme-border-light: #f1f2f6;
+      --theme-header-bg: #1c2655;
+      --theme-sidebar-bg: #1c2655;
+      --theme-sidebar-hover: rgba(255, 255, 255, 0.08);
+      --theme-sidebar-active: rgba(255, 255, 255, 0.15);
+      --theme-dropdown-bg: #ffffff;
+      --theme-dropdown-hover: #f1f2f6;
+      --theme-card-bg: #ffffff;
+      --theme-card-shadow: rgba(0, 0, 0, 0.1);
+      --theme-btn-primary: #1c2655;
+      --theme-btn-primary-hover: #2a3a6b;
+      --theme-btn-danger: #ff4757;
+      --theme-btn-danger-hover: #ff6b7a;
+      --theme-input-bg: #ffffff;
+      --theme-input-border: #e9ecef;
+      --theme-input-focus: #1c2655;
+      --theme-modal-bg: #ffffff;
+      --theme-modal-overlay: rgba(0, 0, 0, 0.5);
+      
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+
+    .dark-mode {
+      --theme-bg-primary: #1a1a2e;
+      --theme-bg-secondary: #16213e;
+      --theme-bg-tertiary: #0f3460;
+      --theme-text-primary: #e4e4e4;
+      --theme-text-secondary: #b8b8b8;
+      --theme-text-tertiary: #8a8a8a;
+      --theme-border-color: #2d3748;
+      --theme-border-light: #3a4556;
+      --theme-header-bg: #0f1419;
+      --theme-sidebar-bg: #0f1419;
+      --theme-sidebar-hover: rgba(255, 255, 255, 0.1);
+      --theme-sidebar-active: rgba(255, 255, 255, 0.2);
+      --theme-dropdown-bg: #16213e;
+      --theme-dropdown-hover: #1a2a4a;
+      --theme-card-bg: #16213e;
+      --theme-card-shadow: rgba(0, 0, 0, 0.5);
+      --theme-btn-primary: #2a3a6b;
+      --theme-btn-primary-hover: #3a4a7b;
+      --theme-input-bg: #16213e;
+      --theme-input-border: #2d3748;
+      --theme-input-focus: #3a4a7b;
+      --theme-modal-bg: #16213e;
+      --theme-modal-overlay: rgba(0, 0, 0, 0.7);
+    }
+
+    /* =====================================================
+       UTILITY CLASSES
+    ===================================================== */
+    .hidden { display: none !important; }
+    .d-flex { display: flex; }
+    .align-items-center { align-items: center; }
+    .gap-2 { gap: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-success { color: var(--success); }
+    .text-primary { color: var(--primary); font-weight: 600; }
+    .text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .font-mono { font-family: 'Roboto Mono', monospace; letter-spacing: 0.5px; }
+    .full-width { grid-column: 1 / -1; }
+
+    /* =====================================================
+       LOADING COMPONENT
+    ===================================================== */
+    .loading-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #ccc;
+      border-top-color: #1d3f72;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* =====================================================
+       LOGIN PAGE STYLES
+    ===================================================== */
+    .login-container {
+      height: 100vh;
+      width: 100%;
+      background: #f0f2f5;
+      background: radial-gradient(at top left, #e0e7ff, transparent), 
+                  radial-gradient(at bottom right, #f3e8ff, transparent);
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Inter, sans-serif;
+    }
+
+    .login-container .decor-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      z-index: 0;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .login-container .circle-1 {
+      width: 300px;
+      height: 300px;
+      background: #818cf8;
+      top: -50px;
+      left: -50px;
+    }
+
+    .login-container .circle-2 {
+      width: 250px;
+      height: 250px;
+      background: #f472b6;
+      bottom: -50px;
+      right: -50px;
+      animation-delay: 3s;
+    }
+
+    .form_login {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      animation: slideUp 0.5s ease-out;
+    }
+
+    .welcome-box {
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto auto;
+      align-items: center;
+      justify-content: center;
+      column-gap: 20px;
+    }
+
+    .welcome-box .logo {
+      grid-row: 1 / 3;
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+
+    .welcome-box .brand-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #4f46e5;
+      margin: 0;
+      letter-spacing: -0.5px;
+      text-align: left;
+      align-self: end;
+      line-height: 1;
+      margin-bottom: 4px;
+      height: 70%;
+    }
+
+    .form_login_body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form_login_body .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form_login_body .input-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-left: 2px;
+    }
+
+    .form_login_body .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background-color: #f3f4f6;
+      font-size: 1rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .form_login_body .input-group input::placeholder {
+      color: #94a3b8;
+    }
+
+    .form_login_body .input-group input:focus {
+      outline: none;
+      background-color: #fff;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .form_login_body .actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .form_login_body .forgot-password {
+      font-size: 0.85rem;
+      color: #64748b;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .form_login_body .forgot-password:hover {
+      color: #4f46e5;
+      text-decoration: underline;
+    }
+
+    .login_button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+    }
+
+    .login_button .arrow {
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+
+    .login_button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+    }
+
+    .login_button:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .login_button:active {
+      transform: translateY(0);
+    }
+
+    .box_response {
+      margin-bottom: 20px;
+    }
+
+    .box_response .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .box_response .alert .icon {
+      font-size: 18px;
+    }
+
+    .box_response .alert-success {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .box_response .alert-error {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .form_login {
+        padding: 30px 20px;
+        margin: 0.3rem;
+      }
+
+      .welcome-box {
+        column-gap: 15px;
+      }
+
+      .welcome-box .logo {
+        width: 70px;
+        height: 70px;
+      }
+
+      .welcome-box .brand-name {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* =====================================================
+       HEADER (TASK BAR) STYLES
+    ===================================================== */
+    .task-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: var(--theme-header-bg);
+      color: white;
+      padding: 0 20px;
+      box-shadow: 0 2px 4px var(--theme-card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 101;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .mobile-menu-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-menu-btn span {
+      font-size: 28px;
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-left: auto;
+    }
+
+    .notification-wrapper {
+      position: relative;
+    }
+
+    .notification-icon-box {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .notification-icon-box:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .notification-icon-box .bell-icon {
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .notification-icon-box .badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: #ff4757;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 5px;
+      border-radius: 10px;
+      min-width: 18px;
+      text-align: center;
+      border: 2px solid #1c2655;
+    }
+
+    .user-dropdown {
+      position: relative;
+    }
+
+    .user-dropdown .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      object-fit: cover;
+      transition: border-color 0.2s;
+    }
+
+    .user-dropdown .avatar:hover {
+      border-color: #fff;
+    }
+
+    .user-dropdown .dropdown-menu {
+      position: absolute;
+      top: 130%;
+      right: 0;
+      background: var(--theme-dropdown-bg);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px var(--theme-card-shadow);
+      min-width: 180px;
+      overflow: hidden;
+      z-index: 101;
+      padding: 5px 0;
+      transition: background-color 0.3s ease;
+    }
+
+    .dropdown-menu .menu-btn,
+    .dropdown-menu .logout-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--theme-text-primary);
+      transition: background 0.1s, color 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dropdown-menu .menu-btn:hover {
+      background: var(--theme-dropdown-hover);
+      color: var(--theme-text-primary);
+    }
+
+    .dropdown-menu .theme-btn .theme-icon {
+      font-size: 18px;
+    }
+
+    .dropdown-menu .logout-btn {
+      border-top: 1px solid var(--theme-border-light);
+      color: var(--theme-btn-danger);
+    }
+
+    .dropdown-menu .logout-btn:hover {
+      background: rgba(255, 71, 87, 0.1);
+      color: var(--theme-btn-danger);
+    }
+
+    /* Notification Menu */
+    .notification-menu {
+      position: absolute;
+      top: 130%;
+      right: -60px;
+      background: var(--theme-dropdown-bg);
+      border-radius: 12px;
+      box-shadow: 0 10px 40px var(--theme-card-shadow);
+      width: 350px;
+      max-width: 90vw;
+      overflow: hidden;
+      z-index: 102;
+      animation: slideDownSubmenu 0.2s ease-out;
+      transform-origin: top right;
+    }
+
+    .notifi-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--theme-border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--theme-text-primary);
+      background-color: var(--theme-notification-header-bg);
+    }
+
+    .notifi-header .count-tag {
+      background-color: #ffeaa7;
+      color: #d63031;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .notifi-body {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .empty-notifi {
+      padding: 30px;
+      text-align: center;
+      color: var(--theme-text-tertiary);
+    }
+
+    .notifi-item {
+      display: flex;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--theme-border-light);
+      cursor: pointer;
+      transition: background 0.2s;
+      gap: 15px;
+    }
+
+    .notifi-item:hover {
+      background-color: var(--theme-notification-item-hover);
+    }
+
+    .notifi-item:last-child {
+      border-bottom: none;
+    }
+
+    .notifi-icon {
+      background-color: #ffe0e0;
+      color: #ff7675;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notifi-content {
+      flex: 1;
+    }
+
+    .notifi-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--theme-text-primary);
+      margin-bottom: 2px;
+    }
+
+    .notifi-subtitle {
+      font-size: 0.85rem;
+      color: var(--theme-text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .notifi-time.warning {
+      color: #d63031;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    /* =====================================================
+       SIDEBAR STYLES
+    ===================================================== */
+    .left_handle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 4rem;
+      background-color: var(--theme-sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      padding-top: 60px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-x: hidden;
+      white-space: nowrap;
+      box-shadow: 2px 0 5px var(--theme-card-shadow);
+    }
+
+    .left_handle:hover {
+      width: 16rem;
+    }
+
+    .left_handle:hover .link-text {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .left_handle:hover .namelogo {
+      display: block;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .left_handle:hover .menu-item .menu-icon.active + .submenu {
+      display: block;
+      animation: slideDownSubmenu 0.3s ease;
+    }
+
+    .left_handle .nav-links {
+      height: 4rem;
+      width: 100%;
+      padding: 0;
+    }
+
+    .left_handle .nav-links .nav-item {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .left_handle .nav-links .nav-item img {
+      width: 2.5rem;
+      height: 2.5rem;
+      min-width: 2.5rem;
+      border-radius: 8px;
+      background: #fff;
+      object-fit: contain;
+      padding: 2px;
+      margin-left: calc((4rem - 2.5rem) / 2);
+    }
+
+    .left_handle .namelogo {
+      display: none;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+      margin-left: 1rem;
+    }
+
+    .left_handle .menu-item {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 5px;
+    }
+
+    .left_handle .menu-icon {
+      color: #bdc3c7;
+      text-decoration: none;
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+      border: none;
+      background: none;
+    }
+
+    .left_handle .menu-icon::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: transparent;
+      transition: background-color 0.2s;
+    }
+
+    .left_handle .menu-icon:hover {
+      background-color: var(--theme-sidebar-hover);
+      color: #fff;
+    }
+
+    .left_handle .menu-icon.active {
+      color: #fff;
+      background-color: var(--theme-sidebar-active);
+    }
+
+    .left_handle .menu-icon.active::before {
+      background-color: #2ed573;
+    }
+
+    .left_handle .menu-icon .icon {
+      font-size: 1.4rem;
+      width: 4rem;
+      min-width: 4rem;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .left_handle .submenu {
+      width: 100%;
+      display: none;
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .left_handle .submenu-link {
+      display: flex;
+      align-items: center;
+      color: #a4b0be;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      height: 40px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      padding: 0;
+    }
+
+    .left_handle .submenu-link:hover {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .left_handle .submenu-link.active {
+      color: #2ed573;
+      font-weight: 600;
+    }
+
+    .left_handle .submenu-link .sub-icon {
+      font-size: 6px;
+      width: 4rem;
+      min-width: 4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .left_handle .link-text {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease 0.1s;
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       MAIN CONTENT AREA
+    ===================================================== */
+    .main-body-container {
+      padding-top: 60px;
+      padding-left: 4rem;
+      transition: padding-left 0.3s ease;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--theme-bg-primary);
+    }
+
+    .content-outlet {
+      width: 100%;
+      position: relative;
+      padding: 1rem;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* Sidebar Overlay */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--theme-modal-overlay);
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      animation: fadeIn 0.3s;
+    }
+
+    /* =====================================================
+       PROFILE / INFORMATION PAGE
+    ===================================================== */
+    .page-container {
+      width: 100%;
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .profile-header {
+      background: var(--theme-card-bg);
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      margin-bottom: 2rem;
+      position: relative;
+      border: 1px solid var(--theme-border-color);
+    }
+
+    .header-cover {
+      height: 160px;
+      background: linear-gradient(135deg, var(--primary) 0%, #818cf8 100%);
+    }
+
+    .header-content {
+      padding: 1rem 2rem 2rem 2rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-top: -3rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+    }
+
+    .profile-header .avatar {
+      width: 128px;
+      height: 128px;
+      background: #1f2937;
+      border: 5px solid var(--theme-card-bg);
+      border-radius: 50%;
+      color: white;
+      font-size: 3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .status-indicator {
+      width: 20px;
+      height: 20px;
+      background: var(--success);
+      border: 3px solid var(--theme-card-bg);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+    }
+
+    .user-identity {
+      flex: 1;
+      padding-bottom: 0.5rem;
+      min-width: 250px;
+    }
+
+    .user-name {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--theme-text-primary);
+      line-height: 1.2;
+    }
+
+    .role-badge {
+      background: #e0e7ff;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .user-meta {
+      display: flex;
+      gap: 10px;
+      color: var(--theme-text-secondary);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .icon-mini {
+      font-size: 18px;
+      vertical-align: text-bottom;
+      margin-right: 2px;
+    }
+
+    .header-actions {
+      padding-bottom: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 8px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--theme-border-color);
+      color: var(--theme-text-secondary);
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+      color: var(--theme-text-primary);
+      border-color: #d1d5db;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--theme-card-bg);
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--theme-border-color);
+      overflow: hidden;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--theme-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-card {
+      padding: 1.5rem;
+    }
+
+    .info-list {
+      margin-top: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .icon-box:hover {
+      transform: scale(1.05);
+    }
+
+    .icon-box.email {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .icon-box.phone {
+      background: #eff6ff;
+      color: #3b82f6;
+    }
+
+    .icon-box.location {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .info-content {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .info-content .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--theme-text-secondary);
+      font-weight: 600;
+    }
+
+    .info-content .value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--theme-text-primary);
+    }
+
+    .note-card {
+      padding: 1.5rem;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+    }
+
+    .note-text {
+      font-size: 0.875rem;
+      color: #134e4a;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .details-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .details-card .card-header-row {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--theme-border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .tab {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--theme-text-secondary);
+      cursor: pointer;
+      padding-bottom: 1.5rem;
+      margin-bottom: -1.6rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .details-card .card-body {
+      padding: 2rem;
+      flex: 1;
+    }
+
+    .grid-form-view {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid-form-view {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--theme-text-secondary);
+      letter-spacing: 0.5px;
+    }
+
+    .static-value {
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      min-height: 24px;
+    }
+
+    .divider {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--theme-border-color);
+      margin-left: 1rem;
+    }
+
+    .divider-text {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .gender-tag {
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .gender-tag.male {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .gender-tag.female {
+      background: #fce7f3;
+      color: #db2777;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+      transition: opacity 0.3s;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -550px;
+      width: 480px;
+      height: 100vh;
+      background: white;
+      z-index: 1001;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      max-width: 100vw;
+    }
+
+    .drawer-panel.open {
+      right: 0;
+    }
+
+    @media (max-width: 550px) {
+      .drawer-panel {
+        width: 100%;
+      }
+    }
+
+    .drawer-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--theme-border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9fafb;
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--theme-text-primary);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 50%;
+      color: var(--theme-text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: #e5e7eb;
+      color: var(--danger);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .drawer-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--theme-border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      background: #f9fafb;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin-top: 0;
+    }
+
+    .form-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .form-control-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-control-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .required {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      background-color: #fff;
+      color: var(--theme-text-primary);
+    }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: #9ca3af;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    ::placeholder {
+      color: #9ca3af;
+      opacity: 1;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 400px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .loading-state {
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--theme-text-secondary);
+    }
+
+    .loading-state .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e5e7eb;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    /* =====================================================
+       ACCOUNTS PAGE STYLES  
+    ===================================================== */
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--theme-card-bg);
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--theme-border-color);
+    }
+
+    .header-section h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--theme-text-primary);
+    }
+
+    .header-section .subtitle {
+      margin: 4px 0 0;
+      color: var(--theme-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .quick-filter {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box .icon {
+      position: absolute;
+      left: 10px;
+      color: var(--theme-text-secondary);
+      font-size: 20px;
+    }
+
+    .search-box input {
+      padding: 10px 12px 10px 36px;
+      border: 1px solid var(--theme-border-color);
+      border-radius: 8px;
+      width: 250px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    button.btn-primary-sm,
+    button.btn-secondary-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    button.btn-primary-sm {
+      background: var(--primary);
+      color: white;
+    }
+
+    button.btn-primary-sm:hover {
+      background: var(--primary-hover);
+    }
+
+    button.btn-secondary-sm {
+      background: white;
+      border: 1px solid var(--theme-border-color);
+      color: var(--theme-text-primary);
+    }
+
+    button.btn-secondary-sm:hover {
+      background: #f8fafc;
+    }
+
+    button.btn-secondary-sm.active {
+      background: #e0e7ff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--theme-card-bg);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--theme-border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      min-height: 300px;
+    }
+
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .modern-table thead th {
+      background: #f8fafc;
+      color: var(--theme-text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--theme-border-color);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .modern-table thead th .sort-indicator {
+      font-size: 16px;
+      vertical-align: middle;
+      transition: transform 0.2s;
+      opacity: 0.5;
+    }
+
+    .modern-table thead th .sort-indicator.rotated {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .modern-table thead th:hover .sort-indicator {
+      opacity: 1;
+    }
+
+    .modern-table tbody td {
+      padding: 16px;
+      border-bottom: 1px solid var(--theme-border-color);
+      vertical-align: middle;
+      color: var(--theme-text-primary);
+      font-size: 0.9rem;
+    }
+
+    .modern-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .modern-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .avatar-circle.female {
+      background: #fce7f3;
+      color: #db2777;
+    }
+
+    .info-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-text .fullname {
+      font-weight: 600;
+    }
+
+    .info-text .username {
+      font-size: 0.8rem;
+      color: var(--theme-text-secondary);
+    }
+
+    .info-text .cccd-text small {
+      color: #94a3b8;
+      font-size: 0.75rem;
+    }
+
+    .contact-info {
+      font-size: 0.85rem;
+    }
+
+    .contact-info .email {
+      color: var(--theme-text-primary);
+      margin-bottom: 2px;
+    }
+
+    .contact-info .phone {
+      color: var(--theme-text-secondary);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge.male {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .badge.female {
+      background: #fce7f3;
+      color: #db2777;
+    }
+
+    .dept-badge {
+      color: #0f172a;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--theme-text-secondary);
+      padding: 0;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-icon:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .btn-icon span {
+      font-size: 20px;
+    }
+
+    /* Pagination */
+    .pagination-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-top: 1px solid var(--theme-border-color);
+      background: #ffffff;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-size-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--theme-text-secondary);
+    }
+
+    .page-size-selector select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--theme-border-color);
+      outline: none;
+      color: var(--theme-text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      width: auto;
+    }
+
+    .page-size-selector select:focus {
+      border-color: var(--primary);
+    }
+
+    .page-info {
+      font-size: 0.85rem;
+      color: var(--theme-text-secondary);
+    }
+
+    .page-info strong {
+      color: var(--theme-text-primary);
+    }
+
+    .page-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .current-page {
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .btn-page {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 1px solid var(--theme-border-color);
+      color: var(--theme-text-primary);
+      cursor: pointer;
+    }
+
+    .btn-page:hover:not(:disabled) {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .btn-page:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #f8fafc;
+    }
+
+    .btn-page span {
+      font-size: 20px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 60px 0;
+      text-align: center;
+      color: var(--theme-text-secondary);
+    }
+
+    .empty-state img {
+      opacity: 0.5;
+      margin-bottom: 16px;
+    }
+
+    /* Modal Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(2px);
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: var(--theme-card-bg);
+      width: 90%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: zoomIn 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-header {
+      flex-shrink: 0;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--theme-border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: #fff;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .modal-header p {
+      margin: 4px 0 0;
+      color: var(--theme-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .modal-header .close-btn {
+      cursor: pointer;
+      color: var(--theme-text-secondary);
+      padding: 4px;
+      border-radius: 50%;
+      background: none;
+      border: none;
+    }
+
+    .modal-header .close-btn:hover {
+      background: #f1f5f9;
+      color: var(--danger);
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+      padding: 24px;
+    }
+
+    .modal-body .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .modal-body .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-section-title {
+      grid-column: 1 / -1;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--theme-text-primary);
+      text-transform: uppercase;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--theme-text-primary);
+    }
+
+    .form-group label .text-danger {
+      color: var(--danger);
+      margin-left: 4px;
+    }
+
+    .form-group input:not([type="radio"]):not([type="checkbox"]),
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--theme-border-color);
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .form-group .input-disabled {
+      background: #f8fafc;
+      color: var(--theme-text-secondary);
+      cursor: not-allowed;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      padding-top: 5px;
+      align-items: center;
+      min-height: 42px;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    .radio-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .modal-footer {
+      flex-shrink: 0;
+      padding: 16px 24px;
+      border-top: 1px solid var(--theme-border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .btn-text {
+      background: transparent;
+      color: var(--theme-text-secondary);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-text:hover {
+      color: var(--theme-text-primary);
+      background: #f1f5f9;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDownSubmenu {
+      from { transform: translateY(-5px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* =====================================================
+       RESPONSIVE STYLES
+    ===================================================== */
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .sidebar-overlay.active {
+        display: block;
+      }
+
+      .left_handle {
+        transform: translateX(-100%);
+        width: 16rem;
+        z-index: 120;
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .left_handle.open {
+        transform: translateX(0);
+      }
+
+      .left_handle.open .link-text {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .left_handle.open .namelogo {
+        display: block;
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .left_handle.open .menu-item .menu-icon.active + .submenu {
+        display: block;
+      }
+
+      .main-body-container {
+        padding-left: 0;
+      }
+
+      .task-bar {
+        padding-left: 15px;
+      }
+
+      .user-actions {
+        gap: 10px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: -4rem;
+        gap: 1rem;
+      }
+
+      .user-identity {
+        width: 100%;
+        min-width: auto;
+      }
+
+      .name-row {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .user-meta {
+        justify-content: center;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .page-container {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================
+       LOGIN PAGE
+  ===================================================== -->
+  <div id="page-login" class="page-section active">
+    <div class="login-container">
+      <div class="decor-circle circle-1"></div>
+      <div class="decor-circle circle-2"></div>
+
+      <div class="form_login">
+        <div class="welcome-box">
+          <img src="src/assets/logo.png" alt="Hola Group Logo" class="logo" onerror="this.style.display='none'">
+          <h1 class="brand-name">Hola Group</h1>
+        </div>
+
+        <div class="box_response hidden" id="login-alert">
+          <div class="alert alert-error">
+            <span class="material-symbols-outlined icon">error</span>
+            <span id="login-message">Sai tên đăng nhập hoặc mật khẩu</span>
+          </div>
+        </div>
+
+        <div class="form_login_body">
+          <div class="input-group">
+            <label>Ten dang nhap</label>
+            <input type="text" id="username" placeholder="Nhap username cua ban" onkeypress="handleEnterLogin(event)">
+          </div>
+
+          <div class="input-group">
+            <label>Mat khau</label>
+            <input type="password" id="password" placeholder="Nhap mat khau" onkeypress="handleEnterLogin(event)">
+          </div>
+
+          <div class="actions">
+            <span class="forgot-password" onclick="showPage('page-forgot-password')">Quen mat khau?</span>
+          </div>
+
+          <button class="login_button" onclick="doLogin()">
+            <span>Dang Nhap</span>
+            <span class="material-symbols-outlined arrow">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       FORGOT PASSWORD PAGE
+  ===================================================== -->
+  <div id="page-forgot-password" class="page-section">
+    <div class="login-container">
+      <div class="decor-circle circle-1"></div>
+      <div class="decor-circle circle-2"></div>
+
+      <div class="form_login">
+        <h3 style="font-size: 1.2rem; color: #333; font-weight: 600; margin: 0 0 25px 0; text-align: center;">Khoi phuc mat khau</h3>
+
+        <div class="form_login_body">
+          <div class="input-group">
+            <label>Email dang ky</label>
+            <input type="email" id="forgot-email" placeholder="Nhap dia chi email cua ban">
+          </div>
+
+          <button class="login_button" onclick="sendResetEmail()">
+            <span>Gui ma xac nhan</span>
+          </button>
+
+          <div style="text-align: center; margin-top: 20px;">
+            <span class="forgot-password" onclick="showPage('page-login')">Quay lai dang nhap</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       HOME PAGE (MAIN APPLICATION)
+  ===================================================== -->
+  <div id="page-home" class="page-section">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Header -->
+    <header class="task-bar">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <div class="user-actions">
+        <!-- Notifications -->
+        <div class="notification-wrapper">
+          <div class="notification-icon-box" onclick="toggleNotifications()">
+            <span class="material-symbols-outlined bell-icon">notifications</span>
+            <span class="badge" id="notif-badge">3</span>
+          </div>
+
+          <div class="dropdown-menu notification-menu hidden" id="notification-dropdown">
+            <div class="notifi-header">
+              <span>Hop dong sap het han</span>
+              <span class="count-tag">3</span>
+            </div>
+            <div class="notifi-body">
+              <div class="notifi-item">
+                <div class="notifi-icon">
+                  <span class="material-symbols-outlined">description</span>
+                </div>
+                <div class="notifi-content">
+                  <div class="notifi-title">HD-2024-001</div>
+                  <div class="notifi-subtitle">Nguyen Van A</div>
+                  <div class="notifi-time warning">Con lai: 7 ngay (30/12/2024)</div>
+                </div>
+              </div>
+              <div class="notifi-item">
+                <div class="notifi-icon">
+                  <span class="material-symbols-outlined">description</span>
+                </div>
+                <div class="notifi-content">
+                  <div class="notifi-title">HD-2024-002</div>
+                  <div class="notifi-subtitle">Tran Thi B</div>
+                  <div class="notifi-time warning">Con lai: 14 ngay (06/01/2025)</div>
+                </div>
+              </div>
+              <div class="notifi-item">
+                <div class="notifi-icon">
+                  <span class="material-symbols-outlined">description</span>
+                </div>
+                <div class="notifi-content">
+                  <div class="notifi-title">HD-2024-003</div>
+                  <div class="notifi-subtitle">Le Van C</div>
+                  <div class="notifi-time warning">Con lai: 21 ngay (13/01/2025)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Dropdown -->
+        <div class="user-dropdown">
+          <img src="src/assets/avatar.png" alt="User Avatar" class="avatar" onclick="toggleUserDropdown()" onerror="this.src='https://ui-avatars.com/api/?name=U&background=1c2655&color=fff'">
+
+          <div class="dropdown-menu hidden" id="user-dropdown">
+            <button class="menu-btn theme-btn" onclick="toggleTheme()">
+              <span class="material-symbols-outlined theme-icon" id="theme-icon">dark_mode</span>
+              <span id="theme-text">Che do toi</span>
+            </button>
+            <button class="menu-btn" onclick="openChangePassword()">Doi mat khau</button>
+            <button class="logout-btn" onclick="doLogout()">Dang xuat</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="left_handle" id="sidebar">
+      <nav class="nav-links">
+        <a class="nav-item" onclick="navigateTo('info')">
+          <img src="src/assets/logo.png" alt="Logo" onerror="this.style.background='#4f46e5'">
+          <span class="namelogo">Hola Group</span>
+        </a>
+      </nav>
+
+      <!-- Menu Items -->
+      <div class="menu-item">
+        <button class="menu-icon active" onclick="toggleSubmenu(this, 0)" data-index="0">
+          <span class="material-symbols-outlined icon">person</span>
+          <span class="link-text">Ca nhan</span>
+        </button>
+        <div class="submenu" id="submenu-0">
+          <button class="submenu-link active" onclick="navigateTo('info')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Thong tin ca nhan
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button class="menu-icon" onclick="toggleSubmenu(this, 1)" data-index="1">
+          <span class="material-symbols-outlined icon">groups</span>
+          <span class="link-text">Quan ly nhan su</span>
+        </button>
+        <div class="submenu" id="submenu-1">
+          <button class="submenu-link" onclick="navigateTo('accounts')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Danh sach tai khoan
+            </span>
+          </button>
+          <button class="submenu-link" onclick="navigateTo('attendance')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Cham cong
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button class="menu-icon" onclick="toggleSubmenu(this, 2)" data-index="2">
+          <span class="material-symbols-outlined icon">calendar_month</span>
+          <span class="link-text">Lich lam viec</span>
+        </button>
+        <div class="submenu" id="submenu-2">
+          <button class="submenu-link" onclick="navigateTo('schedule')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Xem lich
+            </span>
+          </button>
+          <button class="submenu-link" onclick="navigateTo('register-schedule')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Dang ky ca
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button class="menu-icon" onclick="toggleSubmenu(this, 3)" data-index="3">
+          <span class="material-symbols-outlined icon">beach_access</span>
+          <span class="link-text">Nghi phep</span>
+        </button>
+        <div class="submenu" id="submenu-3">
+          <button class="submenu-link" onclick="navigateTo('leave-requests')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Don xin nghi
+            </span>
+          </button>
+          <button class="submenu-link" onclick="navigateTo('leave-approval')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Duyet don
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button class="menu-icon" onclick="toggleSubmenu(this, 4)" data-index="4">
+          <span class="material-symbols-outlined icon">payments</span>
+          <span class="link-text">Bang luong</span>
+        </button>
+        <div class="submenu" id="submenu-4">
+          <button class="submenu-link" onclick="navigateTo('payroll')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Tinh luong
+            </span>
+          </button>
+          <button class="submenu-link" onclick="navigateTo('payslip')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Phieu luong
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button class="menu-icon" onclick="toggleSubmenu(this, 5)" data-index="5">
+          <span class="material-symbols-outlined icon">description</span>
+          <span class="link-text">Hop dong</span>
+        </button>
+        <div class="submenu" id="submenu-5">
+          <button class="submenu-link" onclick="navigateTo('contracts')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Quan ly hop dong
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button class="menu-icon" onclick="toggleSubmenu(this, 6)" data-index="6">
+          <span class="material-symbols-outlined icon">admin_panel_settings</span>
+          <span class="link-text">Quan tri</span>
+        </button>
+        <div class="submenu" id="submenu-6">
+          <button class="submenu-link" onclick="navigateTo('permissions')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Phan quyen
+            </span>
+          </button>
+          <button class="submenu-link" onclick="navigateTo('activity-logs')">
+            <span class="link-text">
+              <span class="material-symbols-outlined sub-icon">circle</span>
+              Nhat ky hoat dong
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-body-container">
+      <div class="content-outlet">
+        
+        <!-- =====================================================
+             INFORMATION PAGE CONTENT
+        ===================================================== -->
+        <div id="content-info" class="content-page active">
+          <div class="page-container">
+            <header class="profile-header">
+              <div class="header-cover"></div>
+              <div class="header-content">
+                <div class="avatar-wrapper">
+                  <div class="avatar">N</div>
+                  <div class="status-indicator"></div>
+                </div>
+
+                <div class="user-identity">
+                  <div class="d-flex align-items-center gap-2 name-row">
+                    <h1 class="user-name">Nguyen Van A</h1>
+                    <span class="badge role-badge">Nhan vien</span>
+                  </div>
+                  <div class="user-meta">
+                    <span class="meta-item">
+                      <span class="material-symbols-outlined icon-mini">badge</span> NV-001
+                    </span>
+                    <span class="meta-separator">-</span>
+                    <span class="meta-item">
+                      <span class="material-symbols-outlined icon-mini">apartment</span> Phong Ky thuat
+                    </span>
+                    <span class="meta-separator">-</span>
+                    <span class="meta-item">
+                      <span class="material-symbols-outlined icon-mini">calendar_month</span> Vao lam: 15/03/2022
+                    </span>
+                  </div>
+                </div>
+
+                <div class="header-actions">
+                  <button class="btn btn-primary" onclick="openEditProfile()">
+                    <span class="material-symbols-outlined">edit_square</span>
+                    Chinh sua ho so
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <div class="main-grid">
+              <aside class="left-col">
+                <div class="card summary-card">
+                  <h3 class="card-title">Thong tin lien he</h3>
+
+                  <div class="info-list">
+                    <div class="info-item">
+                      <div class="icon-box email">
+                        <span class="material-symbols-outlined">mail</span>
+                      </div>
+                      <div class="info-content">
+                        <span class="label">Email</span>
+                        <span class="value text-truncate">nguyenvana@holagroup.com</span>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="icon-box phone">
+                        <span class="material-symbols-outlined">call</span>
+                      </div>
+                      <div class="info-content">
+                        <span class="label">Dien thoai</span>
+                        <span class="value">0901 234 567</span>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="icon-box location">
+                        <span class="material-symbols-outlined">location_on</span>
+                      </div>
+                      <div class="info-content">
+                        <span class="label">Dia chi</span>
+                        <span class="value">123 Nguyen Hue, Q.1, TP.HCM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card note-card mt-4">
+                  <h3 class="card-title text-success">
+                    <span class="material-symbols-outlined">verified_user</span> Trang thai
+                  </h3>
+                  <p class="note-text">Ho so nhan su da duoc xac thuc. Vui long lien he HR neu co sai sot ve thong tin bao hiem.</p>
+                </div>
+              </aside>
+
+              <main class="right-col">
+                <div class="card details-card">
+                  <div class="card-header-row">
+                    <h3 class="card-title">Thong tin ca nhan</h3>
+                    <div class="tabs">
+                      <span class="tab active">Tong quan</span>
+                    </div>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="grid-form-view">
+                      <div class="field-group">
+                        <label>Ho va ten</label>
+                        <div class="static-value">Nguyen Van A</div>
+                      </div>
+
+                      <div class="field-group">
+                        <label>Gioi tinh</label>
+                        <div class="static-value">
+                          <span class="gender-tag male">Nam</span>
+                        </div>
+                      </div>
+
+                      <div class="field-group">
+                        <label>Ngay sinh</label>
+                        <div class="static-value">15/06/1995</div>
+                      </div>
+
+                      <div class="field-group">
+                        <label>CCCD / CMND</label>
+                        <div class="static-value font-mono">079095012345</div>
+                      </div>
+
+                      <div class="divider full-width">
+                        <span class="divider-text">Thong tin ngan hang</span>
+                      </div>
+
+                      <div class="field-group full-width">
+                        <label>Ngan hang</label>
+                        <div class="static-value">Vietcombank</div>
+                      </div>
+
+                      <div class="field-group full-width">
+                        <label>So tai khoan</label>
+                        <div class="static-value font-mono text-primary">1234567890123</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </main>
+            </div>
+          </div>
+
+          <!-- Edit Profile Drawer -->
+          <div class="drawer-backdrop hidden" id="edit-backdrop" onclick="closeEditProfile()"></div>
+          <div class="drawer-panel" id="edit-drawer">
+            <div class="drawer-header">
+              <h2>Cap nhat thong tin</h2>
+              <button class="close-btn" onclick="closeEditProfile()">
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            <div class="drawer-body">
+              <form class="edit-form">
+                <div class="form-section">
+                  <h4 class="section-title">Thong tin co ban</h4>
+
+                  <div class="form-control-group">
+                    <label>Ho va ten <span class="required">*</span></label>
+                    <input type="text" value="Nguyen Van A" placeholder="Nhap ho ten...">
+                  </div>
+
+                  <div class="row-2">
+                    <div class="form-control-group">
+                      <label>Gioi tinh</label>
+                      <select>
+                        <option value="MALE" selected>Nam</option>
+                        <option value="FEMALE">Nu</option>
+                      </select>
+                    </div>
+                    <div class="form-control-group">
+                      <label>Ngay sinh</label>
+                      <input type="date" value="1995-06-15">
+                    </div>
+                  </div>
+
+                  <div class="form-control-group">
+                    <label>CCCD/CMND</label>
+                    <input type="text" value="079095012345" maxlength="12" placeholder="9 hoac 12 so">
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h4 class="section-title">Lien he</h4>
+                  <div class="form-control-group">
+                    <label>Email</label>
+                    <input type="email" value="nguyenvana@holagroup.com" placeholder="example@email.com">
+                  </div>
+
+                  <div class="form-control-group">
+                    <label>So dien thoai</label>
+                    <input type="tel" value="0901234567" maxlength="11" placeholder="0xxxxxxxxx">
+                  </div>
+
+                  <div class="form-control-group">
+                    <label>Dia chi thuong tru</label>
+                    <textarea rows="3" placeholder="Nhap dia chi...">123 Nguyen Hue, Q.1, TP.HCM</textarea>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h4 class="section-title">Tai chinh</h4>
+                  <div class="row-2">
+                    <div class="form-control-group">
+                      <label>Ngan hang</label>
+                      <input type="text" value="Vietcombank" placeholder="Ten ngan hang">
+                    </div>
+                    <div class="form-control-group">
+                      <label>So tai khoan</label>
+                      <input type="text" value="1234567890123" placeholder="So tai khoan">
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="drawer-footer">
+              <button class="btn btn-outline" onclick="closeEditProfile()">Huy bo</button>
+              <button class="btn btn-primary" onclick="saveProfile()">Luu thay doi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             ACCOUNTS PAGE CONTENT
+        ===================================================== -->
+        <div id="content-accounts" class="content-page">
+          <div class="page-container" style="max-width: 1400px;">
+            <div class="header-section">
+              <div>
+                <h2>Quan ly Tai khoan</h2>
+                <p class="subtitle">Quan ly thong tin nhan vien, tai khoan va phan quyen</p>
+              </div>
+
+              <div class="quick-filter">
+                <div class="search-box">
+                  <span class="material-symbols-outlined icon">search</span>
+                  <input type="text" placeholder="Tim theo Ma NV...">
+                </div>
+                <button class="btn-primary-sm">
+                  <span class="material-symbols-outlined">filter_list</span> Loc
+                </button>
+                <button class="btn-secondary-sm">
+                  <span class="material-symbols-outlined">tune</span> Nang cao
+                </button>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-responsive">
+                <table class="modern-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 80px;">Ma NV <span class="material-symbols-outlined sort-indicator">arrow_drop_down</span></th>
+                      <th>Nhan vien <span class="material-symbols-outlined sort-indicator">arrow_drop_down</span></th>
+                      <th>Lien he</th>
+                      <th>Gioi tinh <span class="material-symbols-outlined sort-indicator">arrow_drop_down</span></th>
+                      <th>Ngay sinh <span class="material-symbols-outlined sort-indicator">arrow_drop_down</span></th>
+                      <th>Phong ban</th>
+                      <th class="text-center">Thao tac</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>#NV001</strong></td>
+                      <td>
+                        <div class="user-info">
+                          <div class="avatar-circle">N</div>
+                          <div class="info-text">
+                            <div class="fullname">Nguyen Van A</div>
+                            <div class="username">@nguyenvana</div>
+                            <div class="cccd-text"><small>079095012345</small></div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="contact-info">
+                          <div class="email">nguyenvana@holagroup.com</div>
+                          <div class="phone">0901234567</div>
+                        </div>
+                      </td>
+                      <td><span class="badge male">Nam</span></td>
+                      <td>15/06/1995</td>
+                      <td><span class="dept-badge">Ky thuat</span></td>
+                      <td class="text-center">
+                        <button class="btn-icon" title="Chinh sua" onclick="openAccountModal()">
+                          <span class="material-symbols-outlined">edit_square</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>#NV002</strong></td>
+                      <td>
+                        <div class="user-info">
+                          <div class="avatar-circle female">T</div>
+                          <div class="info-text">
+                            <div class="fullname">Tran Thi B</div>
+                            <div class="username">@tranthib</div>
+                            <div class="cccd-text"><small>079095067890</small></div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="contact-info">
+                          <div class="email">tranthib@holagroup.com</div>
+                          <div class="phone">0912345678</div>
+                        </div>
+                      </td>
+                      <td><span class="badge female">Nu</span></td>
+                      <td>20/08/1993</td>
+                      <td><span class="dept-badge">Nhan su</span></td>
+                      <td class="text-center">
+                        <button class="btn-icon" title="Chinh sua" onclick="openAccountModal()">
+                          <span class="material-symbols-outlined">edit_square</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>#NV003</strong></td>
+                      <td>
+                        <div class="user-info">
+                          <div class="avatar-circle">L</div>
+                          <div class="info-text">
+                            <div class="fullname">Le Van C</div>
+                            <div class="username">@levanc</div>
+                            <div class="cccd-text"><small>079095011111</small></div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="contact-info">
+                          <div class="email">levanc@holagroup.com</div>
+                          <div class="phone">0923456789</div>
+                        </div>
+                      </td>
+                      <td><span class="badge male">Nam</span></td>
+                      <td>10/12/1990</td>
+                      <td><span class="dept-badge">Kinh doanh</span></td>
+                      <td class="text-center">
+                        <button class="btn-icon" title="Chinh sua" onclick="openAccountModal()">
+                          <span class="material-symbols-outlined">edit_square</span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pagination-footer">
+                <div class="page-size-selector">
+                  <span>Hien thi</span>
+                  <select>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                  </select>
+                  <span>dong / trang</span>
+                </div>
+
+                <div class="page-info">
+                  1 - 3 trong tong so <strong>3</strong>
+                </div>
+
+                <div class="page-controls">
+                  <button class="btn-page" disabled>
+                    <span class="material-symbols-outlined">chevron_left</span>
+                  </button>
+                  <span class="current-page">Trang 1 / 1</span>
+                  <button class="btn-page" disabled>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Edit Modal -->
+          <div class="overlay hidden" id="account-modal">
+            <div class="modal-box">
+              <div class="modal-header">
+                <div class="header-content">
+                  <h3>Chinh sua thong tin</h3>
+                  <p>Cap nhat ho so cho nhan vien #NV001</p>
+                </div>
+                <button class="close-btn" onclick="closeAccountModal()">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+              </div>
+
+              <div class="modal-body">
+                <div class="form-grid">
+                  <div class="form-section-title">Thong tin co ban</div>
+
+                  <div class="form-group">
+                    <label>Username <span class="text-danger">*</span></label>
+                    <input value="nguyenvana" disabled class="input-disabled">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Ho va ten <span class="text-danger">*</span></label>
+                    <input value="Nguyen Van A">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Gioi tinh <span class="text-danger">*</span></label>
+                    <select>
+                      <option value="MALE" selected>Nam</option>
+                      <option value="FEMALE">Nu</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Ngay sinh <span class="text-danger">*</span></label>
+                    <input type="date" value="1995-06-15">
+                  </div>
+
+                  <div class="form-group">
+                    <label>CCCD <span class="text-danger">*</span></label>
+                    <input value="079095012345" maxlength="12">
+                  </div>
+
+                  <div class="form-section-title full-width">Lien he va Cong viec</div>
+
+                  <div class="form-group">
+                    <label>Email <span class="text-danger">*</span></label>
+                    <input type="email" value="nguyenvana@holagroup.com">
+                  </div>
+
+                  <div class="form-group">
+                    <label>SDT <span class="text-danger">*</span></label>
+                    <input value="0901234567" maxlength="10">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Ngay vao lam <span class="text-danger">*</span></label>
+                    <input type="date" value="2022-03-15">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Phong ban <span class="text-danger">*</span></label>
+                    <select>
+                      <option value="1" selected>Ky thuat</option>
+                      <option value="2">Nhan su</option>
+                      <option value="3">Kinh doanh</option>
+                      <option value="4">Ke toan</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Chuc vu (Role) <span class="text-danger">*</span></label>
+                    <select>
+                      <option value="Admin">Admin</option>
+                      <option value="HR">HR</option>
+                      <option value="Manager">Manager</option>
+                      <option value="Employee" selected>Employee</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Trang thai <span class="text-danger">*</span></label>
+                    <div class="radio-group">
+                      <label class="radio-label">
+                        <input type="radio" name="status" value="active" checked>
+                        <span>Hoat dong</span>
+                      </label>
+                      <label class="radio-label">
+                        <input type="radio" name="status" value="inactive">
+                        <span>Ngung hoat dong</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-section-title full-width">Thong tin tai chinh va Dia chi</div>
+
+                  <div class="form-group full-width">
+                    <label>Dia chi <span class="text-danger">*</span></label>
+                    <input value="123 Nguyen Hue, Q.1, TP.HCM">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Ten Ngan hang <span class="text-danger">*</span></label>
+                    <input value="Vietcombank">
+                  </div>
+
+                  <div class="form-group">
+                    <label>So tai khoan <span class="text-danger">*</span></label>
+                    <input type="number" value="1234567890123">
+                  </div>
+                </div>
+              </div>
+
+              <div class="modal-footer">
+                <button class="btn-text" onclick="closeAccountModal()">Huy bo</button>
+                <button class="btn btn-primary" onclick="saveAccount()">Luu thay doi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             OTHER PAGE PLACEHOLDERS
+        ===================================================== -->
+        <div id="content-attendance" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Quan ly Cham Cong</h2>
+                <p class="subtitle">He thong quan ly du lieu cham cong va duyet yeu cau</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">schedule</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Cham Cong</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang cham cong se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-schedule" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Lich Lam Viec</h2>
+                <p class="subtitle">Xem va quan ly lich lam viec</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">calendar_month</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Lich Lam Viec</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang lich lam viec se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-register-schedule" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Dang Ky Ca Lam</h2>
+                <p class="subtitle">Dang ky ca lam viec theo thang</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">edit_calendar</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Dang Ky Ca</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang dang ky ca se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-leave-requests" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Quan Ly Ngay Phep</h2>
+                <p class="subtitle">Xem va quan ly cac yeu cau nghi phep cua nhan vien</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">beach_access</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Don Xin Nghi</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang don xin nghi se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-leave-approval" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Duyet Don Nghi Phep</h2>
+                <p class="subtitle">Duyet cac yeu cau nghi phep cua nhan vien</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">fact_check</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Duyet Don</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang duyet don se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-payroll" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Tinh Luong</h2>
+                <p class="subtitle">He thong tinh luong tu dong</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">payments</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Tinh Luong</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang tinh luong se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-payslip" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Phieu Luong</h2>
+                <p class="subtitle">Xem va in phieu luong</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">receipt_long</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Phieu Luong</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang phieu luong se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-contracts" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Quan Ly Hop Dong</h2>
+                <p class="subtitle">Quan ly hop dong lao dong</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">description</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Hop Dong</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang hop dong se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-permissions" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Phan Quyen</h2>
+                <p class="subtitle">Quan ly quyen truy cap he thong</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">admin_panel_settings</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Phan Quyen</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang phan quyen se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="content-activity-logs" class="content-page">
+          <div class="page-container">
+            <div class="header-section">
+              <div>
+                <h2>Nhat Ky Hoat Dong</h2>
+                <p class="subtitle">Theo doi cac hoat dong trong he thong</p>
+              </div>
+            </div>
+            <div class="card" style="padding: 3rem; text-align: center;">
+              <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary); opacity: 0.5;">history</span>
+              <h3 style="margin-top: 1rem; color: var(--theme-text-primary);">Trang Nhat Ky</h3>
+              <p style="color: var(--theme-text-secondary);">Noi dung trang nhat ky se duoc hien thi o day.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="overlay hidden" id="change-password-modal">
+    <div class="modal-box" style="max-width: 450px;">
+      <div class="modal-header">
+        <div class="header-content">
+          <h3>Doi mat khau</h3>
+          <p>Cap nhat mat khau moi</p>
+        </div>
+        <button class="close-btn" onclick="closeChangePassword()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Mat khau hien tai</label>
+          <input type="password" placeholder="Nhap mat khau cu...">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Mat khau moi</label>
+          <input type="password" placeholder="Nhap mat khau moi...">
+        </div>
+
+        <div class="form-group">
+          <label>Xac nhan mat khau</label>
+          <input type="password" placeholder="Nhap lai mat khau moi...">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-text" onclick="closeChangePassword()">Huy</button>
+        <button class="btn btn-primary" onclick="savePassword()">Luu thay doi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-backdrop hidden" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+  <script>
+    // State
+    let currentPage = 'page-login';
+    let currentContent = 'info';
+    let activeSubmenuIndex = 0;
+    let isDarkMode = false;
+
+    // Show page (login/home/forgot-password)
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      currentPage = pageId;
+    }
+
+    // Navigate to content within home page
+    function navigateTo(contentId) {
+      document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+      const content = document.getElementById('content-' + contentId);
+      if (content) {
+        content.classList.add('active');
+        currentContent = contentId;
+      }
+      
+      // Update active submenu link
+      document.querySelectorAll('.submenu-link').forEach(link => link.classList.remove('active'));
+      event.target.closest('.submenu-link')?.classList.add('active');
+      
+      closeSidebar();
+    }
+
+    // Login functionality
+    function doLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (!username || !password) {
+        showLoginError('Vui long nhap day du thong tin');
+        return;
+      }
+
+      showLoading();
+      
+      setTimeout(() => {
+        hideLoading();
+        showPage('page-home');
+      }, 1000);
+    }
+
+    function handleEnterLogin(event) {
+      if (event.key === 'Enter') {
+        doLogin();
+      }
+    }
+
+    function showLoginError(message) {
+      const alert = document.getElementById('login-alert');
+      const msgSpan = document.getElementById('login-message');
+      msgSpan.textContent = message;
+      alert.classList.remove('hidden');
+      
+      setTimeout(() => {
+        alert.classList.add('hidden');
+      }, 3000);
+    }
+
+    function doLogout() {
+      closeUserDropdown();
+      showPage('page-login');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+    }
+
+    function sendResetEmail() {
+      const email = document.getElementById('forgot-email').value;
+      if (!email) {
+        alert('Vui long nhap email');
+        return;
+      }
+      
+      showLoading();
+      setTimeout(() => {
+        hideLoading();
+        alert('Ma xac nhan da duoc gui den email cua ban');
+      }, 1000);
+    }
+
+    // Sidebar toggle
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+
+    // Submenu toggle
+    function toggleSubmenu(btn, index) {
+      const allMenus = document.querySelectorAll('.menu-icon');
+      const allSubmenus = document.querySelectorAll('.submenu');
+
+      // Reset all
+      allMenus.forEach(m => m.classList.remove('active'));
+      allSubmenus.forEach(s => s.style.display = 'none');
+
+      // Activate clicked
+      btn.classList.add('active');
+      const submenu = document.getElementById('submenu-' + index);
+      if (submenu) {
+        submenu.style.display = 'block';
+      }
+      activeSubmenuIndex = index;
+    }
+
+    // User dropdown
+    function toggleUserDropdown() {
+      const dropdown = document.getElementById('user-dropdown');
+      dropdown.classList.toggle('hidden');
+      
+      // Close notifications if open
+      document.getElementById('notification-dropdown').classList.add('hidden');
+    }
+
+    function closeUserDropdown() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+    }
+
+    // Notifications
+    function toggleNotifications() {
+      const dropdown = document.getElementById('notification-dropdown');
+      dropdown.classList.toggle('hidden');
+      
+      // Close user dropdown if open
+      document.getElementById('user-dropdown').classList.add('hidden');
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      document.body.classList.toggle('dark-mode', isDarkMode);
+      
+      const icon = document.getElementById('theme-icon');
+      const text = document.getElementById('theme-text');
+      
+      if (isDarkMode) {
+        icon.textContent = 'light_mode';
+        text.textContent = 'Che do sang';
+      } else {
+        icon.textContent = 'dark_mode';
+        text.textContent = 'Che do toi';
+      }
+    }
+
+    // Edit Profile Drawer
+    function openEditProfile() {
+      document.getElementById('edit-backdrop').classList.remove('hidden');
+      document.getElementById('edit-drawer').classList.add('open');
+    }
+
+    function closeEditProfile() {
+      document.getElementById('edit-backdrop').classList.add('hidden');
+      document.getElementById('edit-drawer').classList.remove('open');
+    }
+
+    function saveProfile() {
+      showLoading();
+      setTimeout(() => {
+        hideLoading();
+        closeEditProfile();
+        alert('Thong tin da duoc cap nhat thanh cong!');
+      }, 1000);
+    }
+
+    // Account Modal
+    function openAccountModal() {
+      document.getElementById('account-modal').classList.remove('hidden');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('account-modal').classList.add('hidden');
+    }
+
+    function saveAccount() {
+      showLoading();
+      setTimeout(() => {
+        hideLoading();
+        closeAccountModal();
+        alert('Thong tin tai khoan da duoc cap nhat!');
+      }, 1000);
+    }
+
+    // Change Password
+    function openChangePassword() {
+      closeUserDropdown();
+      document.getElementById('change-password-modal').classList.remove('hidden');
+    }
+
+    function closeChangePassword() {
+      document.getElementById('change-password-modal').classList.add('hidden');
+    }
+
+    function savePassword() {
+      showLoading();
+      setTimeout(() => {
+        hideLoading();
+        closeChangePassword();
+        alert('Mat khau da duoc thay doi thanh cong!');
+      }, 1000);
+    }
+
+    // Loading
+    function showLoading() {
+      document.getElementById('loading').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      document.getElementById('loading').classList.add('hidden');
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      const userDropdown = document.getElementById('user-dropdown');
+      const notifDropdown = document.getElementById('notification-dropdown');
+      
+      if (!e.target.closest('.user-dropdown')) {
+        userDropdown?.classList.add('hidden');
+      }
+      
+      if (!e.target.closest('.notification-wrapper')) {
+        notifDropdown?.classList.add('hidden');
+      }
+    });
+
+    // Initialize first submenu as open
+    document.addEventListener('DOMContentLoaded', function() {
+      const firstSubmenu = document.getElementById('submenu-0');
+      if (firstSubmenu) {
+        firstSubmenu.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
